@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card A4 Print Maker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .controls {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 0 auto 20px auto;
+    }
+    .controls h2 { margin-top: 0; color: #222; }
+    .input-group {
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #004c99; }
+    button.clear { background: #d9534f; }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 12mm;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 10mm;
+    }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8mm;
+    }
+    .id-box {
+      width: 85.6mm;
+      height: 54mm;
+      border: 1px dashed #999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #fafafa;
+      position: relative;
+    }
+    .id-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+    .placeholder {
+      color: #888;
+      font-size: 13px;
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .controls { display: none; }
+      .a4-sheet {
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+      }
+      .id-box { border: 0.5px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <h2>ID Card A4 Print Tool (Aadhaar / PAN / DL / RC)</h2>
+    <p style="font-size: 13px; color: #555;">कार्ड की फ्रंट और बैक फोटो चुनें, यह अपने आप स्टैंडर्ड साइज (85.6mm × 54mm) में सेट हो जाएगी।</p>
+
+    <div class="input-group">
+      <label><b>Card 1 Front:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c1f')"></label>
+      <label><b>Card 1 Back:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c1b')"></label>
+    </div>
+    <div class="input-group">
+      <label><b>Card 2 Front:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c2f')"></label>
+      <label><b>Card 2 Back:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c2b')"></label>
+    </div>
+    <div class="input-group">
+      <label><b>Card 3 Front:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c3f')"></label>
+      <label><b>Card 3 Back:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c3b')"></label>
+    </div>
+    <div class="input-group">
+      <label><b>Card 4 Front:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c4f')"></label>
+      <label><b>Card 4 Back:</b> <input type="file" accept="image/*" onchange="loadImg(event, 'c4b')"></label>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <button onclick="window.print()">🖨️ Print A4 Page</button>
+      <button class="clear" onclick="location.reload()">🔄 Reset All</button>
+    </div>
+  </div>
+
+  <div class="a4-sheet">
+    <div class="card-row">
+      <div class="id-box" id="c1f"><span class="placeholder">Card 1 Front</span></div>
+      <div class="id-box" id="c1b"><span class="placeholder">Card 1 Back</span></div>
+    </div>
+    <div class="card-row">
+      <div class="id-box" id="c2f"><span class="placeholder">Card 2 Front</span></div>
+      <div class="id-box" id="c2b"><span class="placeholder">Card 2 Back</span></div>
+    </div>
+    <div class="card-row">
+      <div class="id-box" id="c3f"><span class="placeholder">Card 3 Front</span></div>
+      <div class="id-box" id="c3b"><span class="placeholder">Card 3 Back</span></div>
+    </div>
+    <div class="card-row">
+      <div class="id-box" id="c4f"><span class="placeholder">Card 4 Front</span></div>
+      <div class="id-box" id="c4b"><span class="placeholder">Card 4 Back</span></div>
+    </div>
+  </div>
+
+  <script>
+    function loadImg(event, boxId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const box = document.getElementById(boxId);
+        box.innerHTML = `<img src="${e.target.result}" alt="ID Card">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>
